@@ -1,0 +1,21 @@
+# Kaley_Guard — au niveau du module, pour que la protection suive le dossier.
+# (audit 28/07) Le dépôt autonome recevait ce fichier de son script d'export,
+# mais PAS la copie embarquée dans KaleyAI : `Kaley_Guard/.guard_key` n'y était
+# couvert par aucun motif du .gitignore parent. Quelqu'un qui lance le proxy
+# depuis la copie embarquée générait donc une clé committable. Ce fichier-ci
+# vit dans le monorepo : les deux copies l'héritent.
+.env
+__pycache__/
+*.egg-info/
+dist/
+build/
+.venv/
+workspace/
+.guard_key
+.guard_vault.json
+.guard_map.enc
+*.lock
+# (audit 28/07) union des motifs : les deux copies divergeaient — l'autonome
+# ignorait *.jsonl mais pas *.lock, l'embarquée l'inverse, alors que le code
+# écrit LES DEUX (.guard_map.enc.lock via crypto.py, guard_audit.jsonl via audit.py).
+*.jsonl

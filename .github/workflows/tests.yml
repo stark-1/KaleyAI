@@ -1,0 +1,85 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core:
+    name: "Imports + généralisation + cœur secrétaire"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"]     # plancher annoncé ET version cible
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Dépendances système minimales
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-dev libxslt1-dev
+      - name: Dépendances Python
+        run: |
+          pip install --upgrade pip wheel
+          pip install -r requirements.txt
+      - name: Tous les modules s'importent (kaley.main inclus)
+        run: |
+          export KALEY_WORKSPACE=$(mktemp -d)
+          python - <<'PY'
+          import pkgutil, importlib, kaley
+          fails = []
+          mods = [m.name for m in pkgutil.iter_modules(kaley.__path__, "kaley.")]
+          for n in mods:
+              if n == "kaley.main":
+                  continue
+              try:
+                  importlib.import_module(n)
+              except Exception as e:
+                  fails.append(f"{n}: {e}")
+          import kaley.main
+          print(f"imports {len(mods)-len(fails)}/{len(mods)}")
+          assert not fails, fails
+          PY
+      - name: Généralisation (zéro fuite du prénom, défaut no-op)
+        run: |
+          export KALEY_WORKSPACE=$(mktemp -d)
+          KALEY_OWNER_NAME=Alex KALEY_ASSISTANT_NAME=Nova python - <<'PY'
+          from kaley.toolset import ensure_loaded; ensure_loaded()
+          from kaley.tools import registry
+          from kaley.memory import Memory
+          from kaley.config import config, personalize
+          from kaley.db import get_db
+          sp = Memory(config, get_db()).build_system_prompt("x")
+          descs = " ".join(s["function"]["description"] for s in registry.schemas())
+          assert "Tille" not in sp + descs and "Alex" in sp
+          print("généralisation étanche")
+          PY
+          KALEY_WORKSPACE=$(mktemp -d) python -c "
+          from kaley.config import personalize
+          assert personalize('SMS à Tille, Kaley agit') == 'SMS à Tille, Kaley agit'
+          print('défaut = no-op strict')"
+      - name: Cœur secrétaire (46 tests, LLM/Gmail mockés)
+        run: PYTHONPATH=$PWD python scripts/stress_secretaire.py
+      - name: Résilience (pannes injectées)
+        run: PYTHONPATH=$PWD python scripts/stress_resilience.py
+      - name: Utilisateur simulé (workspace isolé, sans réseau)
+        run: PYTHONPATH=$PWD python scripts/stress_user.py
+
+  guard-sync:
+    name: "Kaley_Guard embarqué == source"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Le paquet embarqué doit être identique au dépôt autonome
+        run: |
+          # Vrai garde-fou anti-dérive : on clone le dépôt autonome et on diffe
+          # le code du paquet. Toute divergence casse la CI.
+          git clone --depth 1 https://github.com/stark-1/kaley-guard /tmp/kg 2>/dev/null || {
+            echo "dépôt autonome pas encore publié — contrôle sauté"; exit 0; }
+          if diff -r Kaley_Guard/kaley_guard /tmp/kg/kaley_guard; then
+            echo "embarqué == autonome ✅"
+          else
+            echo "❌ DIVERGENCE entre la copie embarquée et le dépôt autonome"; exit 1
+          fi

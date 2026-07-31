@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaley-guard"
+version = "0.5.2"
+description = "Pare-feu de confidentialité local, souverain et français pour l'IA — pseudonymise avant le cloud, restitue en local."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Tille" }]   # contact : issues du dépôt (voir NOTICE)
+keywords = ["privacy", "rgpd", "gdpr", "llm", "proxy", "pseudonymisation",
+            "pii", "firewall", "openai-compatible", "souverain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",   # PROOF OF CONCEPT (voir README)
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Natural Language :: French",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+    "Topic :: Internet :: Proxy Servers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "httpx>=0.24",
+    "starlette>=0.27",
+    "uvicorn>=0.23",
+    "cryptography>=41",
+    "python-multipart>=0.0.6",   # requis par /v1/audio/transcriptions (upload)
+]
+
+# Couches OPTIONNELLES (dégradation propre si absentes) :
+#   pip install -e ".[ner]"  → détection intelligente noms/lieux/orgs (français)
+#   pip install -e ".[ocr]"  → protection des images (Tesseract requis côté système)
+#   pip install -e ".[stt]"  → protection de la voix (transcription locale)
+#   pip install -e ".[all]"  → tout
+# NER : nécessite aussi un modèle spaCy FR, ex.
+#   pip install https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.8.0/fr_core_news_md-3.8.0-py3-none-any.whl
+[project.optional-dependencies]
+ner = ["spacy>=3.7"]
+ocr = ["pytesseract>=0.3", "Pillow>=10"]
+stt = ["faster-whisper>=1.0"]
+all = ["spacy>=3.7", "pytesseract>=0.3", "Pillow>=10", "faster-whisper>=1.0"]
+
+[project.scripts]
+kaley-guard = "kaley_guard.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/stark-1/kaley-guard"
+Documentation = "https://github.com/stark-1/kaley-guard/blob/main/README.md"
+Benchmarks = "https://github.com/stark-1/kaley-guard/blob/main/docs/BENCHMARKS.md"
+
+[tool.setuptools.packages.find]
+include = ["kaley_guard*"]

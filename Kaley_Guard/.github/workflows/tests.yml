@@ -1,0 +1,64 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core:
+    name: "Cœur (règles, coffre, proxy, audit) — py${{ matrix.python }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Installer le paquet (cœur seul)
+        run: |
+          pip install -e .
+          pip install starlette httpx   # TestClient des suites proxy/audit
+      - name: Suites de stress (NER/OCR/STT se sautent proprement sans extras)
+        run: |
+          set -e
+          for s in scripts/stress_guard*.py; do
+            echo "── $s ──"
+            python "$s"
+          done
+
+  extras:
+    name: "Extras (NER + OCR)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dépendances système (Tesseract FR)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra
+      - name: Installer paquet + extras NER/OCR + modèle spaCy FR
+        run: |
+          pip install -e ".[ner,ocr]"
+          pip install starlette httpx
+          pip install https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.8.0/fr_core_news_md-3.8.0-py3-none-any.whl
+      - name: Suites NER + OCR (réellement actives ici)
+        run: |
+          set -e
+          python scripts/stress_guard_ner.py
+          python scripts/stress_guard_ocr.py
+
+  package:
+    name: "Paquet (build + twine check)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*

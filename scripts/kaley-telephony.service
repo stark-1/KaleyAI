@@ -1,0 +1,22 @@
+[Unit]
+Description=Kaley AI — serveur téléphonie (Twilio SMS/Appels, webhooks)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/KaleyAI
+Environment=PYTHONPATH=%h/KaleyAI
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=TELEPHONY_HOST=127.0.0.1
+Environment=TELEPHONY_PORT=8080
+# Secrets Twilio + TELEPHONY_PUBLIC_URL sont lus depuis .env (chargé par settings.py).
+# Renseigne TELEPHONY_PUBLIC_URL dans .env une fois le tunnel (Funnel) actif, puis :
+#   systemctl --user restart kaley-telephony.service
+ExecStart=%h/KaleyAI/.venv/bin/python -m kaley.telephony.server
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

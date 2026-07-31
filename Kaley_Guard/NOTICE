@@ -1,0 +1,82 @@
+Kaley_Guard — pare-feu de confidentialité local et souverain pour l'IA
+Copyright (c) 2026 Tille — licencié sous AGPL-3.0-or-later (voir LICENSE).
+« Tille » est le nom de famille de l'auteur, sous lequel l'œuvre est divulguée
+(présomption de titularité, art. L113-1 du Code de la propriété intellectuelle ;
+la protection naît sans aucune formalité — convention de Berne). L'identité civile
+complète du titulaire est établie par un dépôt probatoire e-Soleau (INPI, 2026)
+et par la DEMANDE d'enregistrement de marque déposée à l'INPI le 16/07/2026
+(demande en cours d'examen — un dépôt n'est pas un enregistrement).
+
+Module AUTONOME (aucune dépendance au code de KaleyAI). Conçu, spécifié et dirigé
+par Tille ; code développé avec l'assistance d'une intelligence
+artificielle utilisée comme outil, sous sa direction. Tille est
+l'unique titulaire des droits.
+
+ATTRIBUTION OBLIGATOIRE (conditions additionnelles — AGPL-3.0, article 7(b))
+---------------------------------------------------------------------------
+En complément de la licence, et conformément à l'article 7(b) de l'AGPL-3.0
+(« Requiring preservation of specified reasonable legal notices or author
+attributions »), toute redistribution de ce logiciel, modifié ou non, et toute
+œuvre dérivée DOIVENT conserver de manière visible la mention d'attribution :
+
+    « Basé sur Kaley Guard, créé par Tille — https://github.com/stark-1/kaley-guard »
+
+Cette mention doit être reproduite MOT POUR MOT (terme contraignant AGPL §7(b) ;
+le retirer résilie la licence, §8).
+
+Cette mention doit apparaître dans la documentation OU dans les mentions légales
+ou « À propos » de l'œuvre dérivée. Retirer ou masquer cette attribution est une
+violation de la licence (résiliation automatique, AGPL art. 8).
+
+LICENCE
+-------
+Kaley_Guard est distribué sous licence GNU Affero General Public License v3.0 ou
+ultérieure (AGPL-3.0-or-later) — voir le fichier LICENSE. Comme Kaley_Guard peut
+s'exécuter en SERVICE RÉSEAU (proxy), l'AGPL impose que toute version exploitée
+ainsi reste ouverte sous la même licence et crédite l'auteur : nul ne peut la
+refermer, même derrière un serveur.
+
+DOUBLE LICENCE (réservée à l'auteur)
+------------------------------------
+Tille, en tant qu'unique titulaire, se réserve le droit de proposer
+Kaley_Guard sous d'autres conditions (par ex. une licence commerciale) à qui ne
+souhaite pas l'AGPL. Cette possibilité suppose de conserver le droit de re-licencier — voir
+CONTRIBUTING.md (accord de contribution).
+
+
+LICENCES DES DÉPENDANCES (relevé du 2026-07-26)
+-----------------------------------------------
+Dépendances directes : httpx, starlette, uvicorn (BSD), cryptography (Apache-2.0
+OR BSD), python-multipart (MIT) — toutes PERMISSIVES, compatibles AGPL et
+licence commerciale. Extras optionnels : spaCy (MIT) + modèle fr_core_news_md,
+pytesseract (Apache-2.0) + Tesseract système, Pillow (MIT-CMU), faster-whisper
+(MIT). Aucune dépendance LGPL/GPL dans le cœur. À l'exécution, le MOTEUR DE RÈGLES ne dépend que de la stdlib + cryptography ;
+le proxy HTTP (optionnel) tire httpx/starlette/uvicorn/python-multipart.
+
+CONTACT
+-------
+Toutes les demandes passent par le dépôt GitHub — canal public, pérenne et
+horodaté (pas d'adresse personnelle exposée) :
+
+  • Licence commerciale, usage de la marque, question juridique :
+    ouvre une issue intitulée « Licence » sur https://github.com/stark-1/kaley-guard/issues
+    (l'échange bascule ensuite en privé si nécessaire).
+  • Faille de sécurité : onglet « Security » → « Report a vulnerability »
+    (signalement PRIVÉ, natif GitHub) — voir SECURITY.md.
+  • Bugs, questions techniques : issues du dépôt.
+
+AVERTISSEMENT (sans garantie)
+-----------------------------
+Ce logiciel ne fournit AUCUN conseil médical, juridique ou financier. Ne pas
+s'y fier pour des décisions de santé, d'argent ou de droit — consulte un
+professionnel. Il n'est pas destiné aux mineurs ni aux personnes vulnérables.
+Fourni « TEL QUEL », sans aucune garantie. Kaley_Guard RÉDUIT fortement le risque de
+fuite de données sensibles vers le cloud, mais aucune détection n'est parfaite : il
+ne constitue pas une garantie absolue de confidentialité. Vous l'utilisez sous votre
+seule responsabilité.
+
+MARQUES DES TIERS
+-----------------
+N'est affilié à aucun fournisseur cité (Mistral, OpenRouter, Google…) ; leurs marques
+appartiennent à leurs titulaires. Mentions à fins descriptives (interopérabilité).
+Sous l'ombrelle de la marque « KaleyAI » de Tille.

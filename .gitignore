@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+workspace/
+.env
+Kaley_photos/
+*.sqlite
+*.enc
+*.log
+dist/
+*.egg-info/

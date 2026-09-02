@@ -1,0 +1,45 @@
+{
+ "_comment": "Copier dans workspace/mcp.json pour activer des serveurs MCP (un serveur = un process stdio). ${KALEY_ROOT} est résolu au chargement. Philosophie : n'active QUE ce qui n'existe pas déjà en natif — Gmail/Agenda/Tasks/Drive, web, fichiers, mémoire et documents sont DÉJÀ des outils natifs de Kaley (un serveur MCP en doublon = des tokens gaspillés à chaque tour).",
+ "crypto": {
+  "command": "${KALEY_ROOT}/.venv/bin/python",
+  "args": [
+   "${KALEY_ROOT}/mcp_servers/crypto.py"
+  ]
+ },
+ "devises": {
+  "command": "${KALEY_ROOT}/.venv/bin/python",
+  "args": [
+   "${KALEY_ROOT}/mcp_servers/devises.py"
+  ]
+ },
+ "cartes": {
+  "command": "${KALEY_ROOT}/.venv/bin/python",
+  "args": [
+   "${KALEY_ROOT}/mcp_servers/osm.py"
+  ]
+ },
+ "youtube": {
+  "command": "${KALEY_ROOT}/.venv/bin/python",
+  "args": [
+   "${KALEY_ROOT}/mcp_servers/youtube.py"
+  ]
+ },
+ "traduction": {
+  "command": "${KALEY_ROOT}/.venv/bin/python",
+  "args": [
+   "${KALEY_ROOT}/mcp_servers/traduction.py"
+  ],
+  "env": {
+   "DEEPL_API_KEY": "ta-cle-deepl-optionnelle"
+  }
+ },
+ "obsidian": {
+  "command": "${KALEY_ROOT}/.venv/bin/python",
+  "args": [
+   "${KALEY_ROOT}/mcp_servers/obsidian.py"
+  ],
+  "env": {
+   "OBSIDIAN_VAULT_PATH": "/chemin/vers/ton/vault"
+  }
+ }
+}

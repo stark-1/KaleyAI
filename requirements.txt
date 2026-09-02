@@ -1,0 +1,139 @@
+# Dépendances de KaleyAI — gel complet (pip freeze) pour une installation
+# reproductible. Les lignes ci-dessous incluent les dépendances TRANSITIVES :
+# c'est volontaire (même arbre chez tout le monde), pas une liste de choix.
+# Les dépendances DIRECTES du projet sont : python-telegram-bot, httpx,
+# apscheduler, google-api-python-client + google-auth*,, starlette,
+# uvicorn, cryptography, beautifulsoup4, lxml, pypdf, python-docx, openpyxl,
+# Pillow, selenium, mcp, python-dotenv.
+# Les suites de tests sont des scripts scripts/stress_*.py (pas de pytest).
+
+annotated-types==0.7.0
+anyio==4.13.0
+APScheduler==3.11.2
+attrs==26.1.0
+av==17.1.0
+beautifulsoup4==4.15.0
+certifi==2026.5.20
+cffi==2.0.0
+charset-normalizer==3.4.7
+click==8.4.1
+cobble==0.1.4
+cryptography==48.0.1
+defusedxml==0.7.1
+dnspython==2.8.0
+et_xmlfile==2.0.0
+flatbuffers==25.12.19
+fonttools==4.63.0
+fpdf2==2.8.7
+gitdb==4.0.12
+GitPython==3.1.50
+google-api-core==2.31.0
+google-api-python-client==2.197.0
+google-auth==2.53.0
+google-auth-httplib2==0.4.0
+google-auth-oauthlib==1.4.0
+googleapis-common-protos==1.75.0
+greenlet==3.5.1
+h11==0.16.0
+html5lib==1.1
+httpcore==1.0.9
+httplib2==0.31.2
+httpx==0.28.1
+httpx-sse==0.4.3
+idna==3.18
+iniconfig==2.3.0
+jh2==5.0.13
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lxml==6.1.1
+magika==0.6.3
+mammoth==1.11.0
+markdownify==1.2.2
+markitdown==0.1.6
+markitdown-mcp==0.0.1a1
+mcp==1.27.2
+mcp-server-fetch==2026.6.4
+mcp-server-git==2026.6.4
+mcp-server-time==2026.6.4
+niquests==3.19.1
+numpy==2.4.6
+oauthlib==3.3.1
+onnxruntime==1.26.0
+openpyxl==3.1.5
+outcome==1.3.0.post0
+packaging==26.2
+pandas==3.0.3
+pdfminer.six==20251230
+pdfplumber==0.11.9
+pillow==12.2.0
+pluggy==1.6.0
+Protego==0.6.1
+proto-plus==1.28.0
+protobuf==7.35.0
+psutil==7.2.2
+pyasn1==0.6.3
+pyasn1_modules==0.4.2
+pycparser==3.0
+pydantic==2.13.4
+pydantic-settings==2.14.1
+pydantic_core==2.46.4
+pyee==13.0.1
+Pygments==2.20.0
+PyJWT==2.13.0
+pyparsing==3.3.2
+pypdf==6.14.2
+pypdfium2==5.9.0
+PySocks==1.7.1
+python-dateutil==2.9.0.post0
+python-docx==1.2.0
+python-dotenv==1.2.2
+python-multipart==0.0.32
+python-pptx==1.0.2
+python-telegram-bot==22.7
+PyYAML==6.0.3
+qh3==1.9.2
+readabilipy==0.3.0
+referencing==0.37.0
+regex==2026.5.9
+requests==2.34.2
+requests-oauthlib==2.0.0
+rpds-py==2026.5.1
+selenium==4.44.0
+six==1.17.0
+smmap==5.0.3
+sniffio==1.3.1
+sortedcontainers==2.4.0
+soupsieve==2.8.4
+SQLAlchemy==2.0.50
+sse-starlette==3.4.4
+starlette==1.2.1
+tavily-python==0.7.26
+tiktoken==0.13.0
+trio==0.33.0
+trio-websocket==0.12.2
+typing-inspection==0.4.2
+typing_extensions==4.15.0
+tzdata==2026.2
+tzlocal==5.3.1
+uritemplate==4.2.0
+urllib3==2.7.0
+urllib3-future==2.21.902
+uvicorn==0.49.0
+wassima==2.1.1
+webencodings==0.5.1
+websocket-client==1.9.0
+wsproto==1.3.2
+xlsxwriter==3.2.9
+youtube-transcript-api==1.2.4
+# pillow-heif : ses wheels embarquent x265 (GPLv2, incompatible AGPLv3 dans un
+# bundle). Le code essaie « pi-heif » d'abord (même API, sans x265) — installe
+#   pip install pi-heif
+# si tu redistribues un binaire. Sinon pillow-heif suffit (simple agrégation).
+pillow-heif==1.4.0
+# pymupdf RETIRÉ (audit 26/07) : licence AGPL/commerciale Artifex —
+# elle contaminait la licence et rendait la double licence impossible.
+# Remplacé par pypdf (BSD) + pypdfium2 (Apache/BSD).
+
+# Serveur MCP « agenda » (CalDAV) — optionnel : décommenter si utilisé
+# caldav>=1.3
+# icalendar>=5.0

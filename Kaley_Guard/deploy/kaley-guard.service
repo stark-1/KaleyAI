@@ -1,0 +1,23 @@
+# Kaley_Guard — proxy de confidentialité local (service utilisateur systemd).
+# Installation :
+#   mkdir -p ~/.config/systemd/user && cp deploy/kaley-guard.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now kaley-guard
+#   loginctl enable-linger $USER        # survit à la déconnexion / démarre au boot
+# Adapter WorkingDirectory/ExecStart au chemin d'installation et les KG_* au besoin.
+
+[Unit]
+Description=Kaley_Guard — pare-feu de confidentialité local pour l'IA (proxy OpenAI-compatible)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/kaley-guard
+Environment=PYTHONPATH=%h/kaley-guard
+# Environment=KG_PORT=8790 KG_PROFILE=standard KG_TOPICS=alert
+# Environment=KG_UPSTREAM_URL=https://openrouter.ai/api/v1
+ExecStart=%h/kaley-guard/.venv/bin/python -m kaley_guard
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

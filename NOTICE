@@ -1,0 +1,100 @@
+KaleyAI — secrétaire IA personnelle autonome
+Copyright (c) 2026 Tille — licencié sous AGPL-3.0-or-later (voir LICENSE).
+« Tille » est le nom de famille de l'auteur, sous lequel l'œuvre est divulguée
+(présomption de titularité, art. L113-1 du Code de la propriété intellectuelle ;
+la protection naît sans aucune formalité — convention de Berne). L'identité civile
+complète du titulaire est établie par un dépôt probatoire e-Soleau (INPI, 2026)
+et par la DEMANDE d'enregistrement de marque déposée à l'INPI le 16/07/2026
+(demande en cours d'examen — un dépôt n'est pas un enregistrement).
+
+Cette œuvre logicielle a été CONÇUE, SPÉCIFIÉE ET DIRIGÉE par Tille ;
+le code a été développé avec l'assistance d'une intelligence artificielle utilisée
+comme outil, sous sa direction et son contrôle. Tille est l'unique
+titulaire des droits.
+
+ATTRIBUTION OBLIGATOIRE (conditions additionnelles — AGPL-3.0, article 7(b))
+---------------------------------------------------------------------------
+En complément de la licence, et conformément à l'article 7(b) de l'AGPL-3.0
+(« Requiring preservation of specified reasonable legal notices or author
+attributions »), toute redistribution de ce logiciel, modifié ou non, et toute
+œuvre dérivée DOIVENT conserver de manière visible la mention d'attribution :
+
+    « Basé sur KaleyAI, créé par Tille — https://github.com/stark-1/KaleyAI »
+
+Cette mention doit être reproduite MOT POUR MOT (c'est un terme contraignant
+AGPL §7(b) ; le retirer résilie la licence, §8).
+
+Cette mention doit apparaître dans la documentation OU dans les mentions légales
+ou « À propos » de l'œuvre dérivée. Retirer ou masquer cette attribution est une
+violation de la licence (résiliation automatique, AGPL art. 8).
+
+LICENCE
+-------
+KaleyAI est distribué sous licence GNU Affero General Public License v3.0 ou
+ultérieure (AGPL-3.0-or-later) — voir le fichier LICENSE. En résumé : vous pouvez
+l'utiliser, l'étudier, le modifier et le redistribuer librement, mais tout dérivé
+(y compris exécuté comme service réseau) doit rester ouvert sous la même licence et
+créditer l'auteur.
+
+DOUBLE LICENCE (réservée à l'auteur)
+------------------------------------
+Tille, en tant qu'unique titulaire des droits, se réserve le droit de proposer
+KaleyAI sous d'autres conditions (par ex. une licence commerciale) à qui ne
+souhaite pas l'AGPL. Cette possibilité suppose de conserver le droit de re-licencier — voir
+CONTRIBUTING.md (accord de contribution).
+
+
+LICENCES DES DÉPENDANCES
+------------------------
+Relevé EXHAUSTIF et généré : voir THIRD_PARTY_LICENSES.md, produit
+par `scripts/gen_licenses.sh` (pip-licenses). La grande majorité est permissive
+(MIT / BSD / Apache-2.0). Points à connaître avant toute offre COMMERCIALE :
+
+  ⚠️ LGPL-3.0 (dépendances DIRECTES) : python-telegram-bot, fpdf2.
+     → Voie AGPL : compatible, aucun souci. Voie commerciale : la LGPL doit être
+       respectée (bibliothèque remplaçable, notices fournies, pas de binaire figé
+       sans relink).
+  ⚠️ MPL-2.0 (copyleft de fichier, transitive) : certifi — sans impact en agrégation.
+  ⚠️ GPLv2 (wheels) : pillow-heif embarque x265 → le code essaie « pi-heif »
+     d'abord (même API, sans x265). Nécessaire seulement si tu redistribues un
+     BINAIRE ; un requirements.txt reste de l'agrégation.
+  ✅ PyMuPDF (AGPL/Artifex) a été RETIRÉ (remplacé par pypdf BSD + pypdfium2).
+
+Ce relevé reflète l'environnement gelé ; régénère-le après tout changement de
+dépendances (`bash scripts/gen_licenses.sh`).
+
+CONTACT
+-------
+Toutes les demandes passent par le dépôt GitHub — canal public, pérenne et
+horodaté (pas d'adresse personnelle exposée) :
+
+  • Licence commerciale, usage de la marque, question juridique :
+    ouvre une issue intitulée « Licence » sur https://github.com/stark-1/KaleyAI/issues
+    (l'échange bascule ensuite en privé si nécessaire).
+  • Faille de sécurité : onglet « Security » → « Report a vulnerability »
+    (signalement PRIVÉ, natif GitHub) — voir SECURITY.md.
+  • Bugs, questions techniques : issues du dépôt.
+
+AVERTISSEMENT (sans garantie)
+-----------------------------
+Ce logiciel ne fournit AUCUN conseil médical, juridique ou financier. Ne pas
+s'y fier pour des décisions de santé, d'argent ou de droit — consulte un
+professionnel. Il n'est pas destiné aux mineurs ni aux personnes vulnérables.
+Ce logiciel est fourni « TEL QUEL », sans aucune garantie, expresse ou implicite.
+L'auteur ne saurait être tenu responsable d'un quelconque dommage résultant de son
+utilisation. Vous l'utilisez sous votre seule responsabilité.
+
+CLÉS D'API — « BYOK » (Bring Your Own Key)
+------------------------------------------
+KaleyAI se connecte à des services tiers (par ex. OpenRouter, Google, Twilio,
+Anthropic, Mistral…) au moyen de VOS PROPRES clés d'API. Vous créez ces clés, vous
+payez ces fournisseurs directement, et vous êtes responsable du respect de LEURS
+conditions d'utilisation. KaleyAI ne touche jamais à votre facturation.
+
+MARQUES DES TIERS
+-----------------
+KaleyAI N'EST PAS affilié à, ni approuvé par, les fournisseurs ou services cités.
+Leurs noms et marques appartiennent à leurs titulaires respectifs ; ils sont
+mentionnés à des fins purement descriptives (interopérabilité).
+
+« KaleyAI » : marque déposée à l'INPI le 16/07/2026 (classes 9 et 42) — voir TRADEMARK.md.

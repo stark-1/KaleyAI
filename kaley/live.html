@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaley — Live</title>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#070a0f; --bg2:#0d141d;
+    --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.07);
+    --stroke:rgba(255,255,255,.09); --stroke2:rgba(255,255,255,.16);
+    --text:#eaf1f8; --muted:#8a97a9;
+    --accent:#2ee6a0; --accent2:#4b8bff; --danger:#ff5a4d;
+    --r:16px; --rp:999px;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body{ margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--text);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(75,139,255,.16), transparent 60%),
+      radial-gradient(900px 520px at 88% 8%, rgba(46,230,160,.10), transparent 55%),
+      linear-gradient(#070a0f, #05070b);
+    min-height:100vh; min-height:100dvh; padding-bottom:104px;
+    -webkit-font-smoothing:antialiased; }
+
+  /* ---- header ---- */
+  header{ position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:11px;
+    padding:14px 18px; padding-top:max(14px, env(safe-area-inset-top));
+    background:rgba(7,10,15,.72); backdrop-filter:blur(14px) saturate(1.4);
+    -webkit-backdrop-filter:blur(14px) saturate(1.4); border-bottom:1px solid var(--stroke); }
+  .dot{ width:11px; height:11px; border-radius:50%; background:var(--danger);
+    box-shadow:0 0 0 0 rgba(255,90,77,.5); flex:none; transition:.3s; }
+  .dot.on{ background:var(--accent); box-shadow:0 0 12px var(--accent); animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(46,230,160,.45)} 70%{box-shadow:0 0 0 9px rgba(46,230,160,0)} 100%{box-shadow:0 0 0 0 rgba(46,230,160,0)} }
+  .brand{ font-weight:800; font-size:1.15rem; letter-spacing:.3px;
+    background:linear-gradient(90deg,#fff,#9fd8ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .badge{ font-size:.62rem; font-weight:800; letter-spacing:1.4px; padding:3px 8px; border-radius:var(--rp);
+    color:var(--accent); background:rgba(46,230,160,.12); border:1px solid rgba(46,230,160,.3); }
+  #state{ margin-left:auto; font-size:.82rem; color:var(--muted); font-weight:500; text-align:right; }
+
+  main{ max-width:640px; margin:0 auto; padding:14px; }
+
+  /* ---- token ---- */
+  #tokbar{ display:none; margin:0 0 12px; padding:14px; border-radius:var(--r);
+    background:rgba(255,90,77,.08); border:1px solid rgba(255,90,77,.3); font-size:.9rem; }
+  #tokbar code{ background:rgba(255,255,255,.1); padding:1px 6px; border-radius:6px; }
+  #tokbar input{ width:100%; margin-top:9px; padding:12px; border-radius:11px;
+    border:1px solid var(--stroke2); background:rgba(0,0,0,.35); color:var(--text); font-size:1rem; }
+  #tokbar input:focus{ outline:none; border-color:var(--accent2); }
+
+  /* ---- video hero ---- */
+  .stage{ position:relative; border-radius:var(--r); overflow:hidden; border:1px solid var(--stroke);
+    background:linear-gradient(160deg,#0e151e,#0a0f16); box-shadow:0 18px 44px -22px rgba(0,0,0,.8); }
+  #preview{ display:block; width:100%; height:auto; max-height:44vh; object-fit:contain; background:#000; }
+  .stage::after{ content:"📷  Choisis une source puis démarre"; position:absolute; inset:0; display:flex;
+    align-items:center; justify-content:center; color:var(--muted); font-size:.9rem; letter-spacing:.3px;
+    pointer-events:none; opacity:1; transition:.3s; }
+  .stage.live::after{ opacity:0; }
+
+  /* ---- status pill ---- */
+  #cstate{ min-height:0; text-align:center; margin:12px 0 2px; }
+  #cstate:not(:empty){ display:inline-block; margin:12px auto 2px; padding:7px 15px; border-radius:var(--rp);
+    background:var(--surface); border:1px solid var(--stroke); font-size:.86rem; color:var(--text);
+    width:auto; }
+  .cstate-wrap{ text-align:center; }
+
+  /* ---- contrôles épurés : une rangée d'icônes ---- */
+  .chips{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
+  .tg{ display:flex; flex-direction:column; align-items:center; gap:3px; min-width:64px; padding:10px 12px;
+    border-radius:14px; cursor:pointer; user-select:none; font-weight:600; font-size:.72rem; color:var(--muted);
+    background:var(--surface); border:1.5px solid var(--stroke);
+    transition:transform .12s, background .18s, border-color .18s, box-shadow .18s, color .18s; }
+  .tg .ic{ font-size:1.25rem; line-height:1; }
+  .tg:active{ transform:scale(.94); }
+  .tg.on{ color:var(--text); background:rgba(75,139,255,.14); border-color:var(--accent2);
+    box-shadow:0 0 0 1px rgba(75,139,255,.25), 0 6px 18px -10px rgba(75,139,255,.7); }
+  .tg.conv.on{ background:rgba(46,230,160,.15); border-color:var(--accent);
+    box-shadow:0 0 0 1px rgba(46,230,160,.25), 0 6px 18px -10px rgba(46,230,160,.7); }
+  .tg.mute.on{ background:rgba(255,90,77,.15); border-color:var(--danger); box-shadow:0 0 0 1px rgba(255,90,77,.25); }
+  .tg.hidden{ display:none; }
+
+  /* choix d'appareil : mini-pastilles discrètes */
+  .devrow{ display:flex; justify-content:center; gap:6px; margin-top:12px; }
+  .db{ padding:6px 14px; border-radius:var(--rp); cursor:pointer; user-select:none; font-size:.76rem;
+    font-weight:650; color:var(--muted); background:transparent; border:1px solid var(--stroke); transition:.18s; }
+  .db:active{ transform:scale(.95); }
+  .db.on{ color:var(--text); background:rgba(75,139,255,.16); border-color:var(--accent2); }
+
+  /* ---- conversation ---- */
+  #conv{ display:flex; flex-direction:column; gap:9px; margin-top:16px; max-height:34vh; overflow:auto;
+    padding:2px; scroll-behavior:smooth; }
+  #conv:empty{ display:none; }
+  .line{ max-width:84%; padding:9px 13px; border-radius:16px; font-size:.93rem; line-height:1.4;
+    background:var(--surface2); border:1px solid var(--stroke); align-self:flex-start; }
+  .line b{ display:block; font-size:.68rem; text-transform:uppercase; letter-spacing:.6px; margin-bottom:3px; font-weight:700; }
+  .line b.you{ color:var(--accent2); } .line b.k{ color:var(--accent); }
+  .line:has(b.you){ align-self:flex-end; background:rgba(75,139,255,.16); border-color:rgba(75,139,255,.3); border-bottom-right-radius:5px; }
+  .line:has(b.k){ align-self:flex-start; background:rgba(46,230,160,.12); border-color:rgba(46,230,160,.28); border-bottom-left-radius:5px; }
+
+  #msg{ margin:18px 2px 4px; color:var(--muted); font-size:.78rem; line-height:1.5; }
+
+  /* ---- sticky action bar ---- */
+  .bar{ position:fixed; left:0; right:0; bottom:0; z-index:30; padding:12px 14px;
+    padding-bottom:max(12px, env(safe-area-inset-bottom));
+    background:linear-gradient(transparent, rgba(5,7,11,.9)28%);
+    display:flex; justify-content:center; }
+  #go{ width:100%; max-width:612px; padding:16px; font-size:1.06rem; font-weight:800; letter-spacing:.3px;
+    border:0; border-radius:15px; cursor:pointer; color:#04240f;
+    background:linear-gradient(180deg,#37f0a8,#22c98a);
+    box-shadow:0 12px 30px -10px rgba(46,230,160,.6), inset 0 1px 0 rgba(255,255,255,.4); transition:transform .12s; }
+  #go:active{ transform:scale(.98); }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none!important; transition:none!important; } }
+</style>
+</head>
+<body>
+  <header>
+    <span class="dot" id="dot"></span>
+    <span class="brand">Kaley</span><span class="badge">LIVE</span>
+    <span id="state">choisis puis démarre</span>
+  </header>
+
+  <main>
+    <div id="tokbar">🔑 Code manquant. Colle ton code (après <code>?k=</code>) :
+      <input id="tokin" placeholder="colle ton code puis Entrée" autocomplete="off"></div>
+
+    <div class="stage" id="stage">
+      <video id="preview" autoplay playsinline muted></video>
+    </div>
+
+    <div class="cstate-wrap"><div id="cstate"></div></div>
+
+    <div class="chips">
+      <div class="tg" data-src="camera" id="t-camera"><span class="ic">📷</span>Caméra</div>
+      <div class="tg hidden" data-src="screen" id="t-screen"><span class="ic">🖥️</span>Écran</div>
+      <div class="tg" id="t-selfie"><span class="ic">🔄</span>Selfie</div>
+      <div class="tg" data-k="pos" id="t-pos"><span class="ic">📍</span>Position</div>
+      <div class="tg conv" id="t-conv"><span class="ic">💬</span>Parler</div>
+      <div class="tg mute" id="t-mute"><span class="ic">🔇</span>Mute</div>
+    </div>
+
+    <div class="devrow">
+      <div class="db" data-dev="telephone" id="d-telephone">📱 Téléphone</div>
+      <div class="db" data-dev="pc" id="d-pc">💻 PC</div>
+    </div>
+
+    <div id="conv"></div>
+
+    <div id="msg">Capté seulement page ouverte. « Parler » = conversation vocale mains libres (elle répond
+      par la voix du navigateur). PC « Écran » = partage écran (voir seulement). Tailnet uniquement.</div>
+  </main>
+
+  <div class="bar"><button id="go">▶︎ Démarrer</button></div>
+<script>
+const $=id=>document.getElementById(id);
+// ---- token mémorisé ----
+const urlK=new URLSearchParams(location.search).get('k');
+let TOKEN=urlK||localStorage.getItem('kaley_live_token')||'', tokenBad=false;
+if(urlK) localStorage.setItem('kaley_live_token', urlK);
+function askToken(){ $('tokbar').style.display='block'; }
+if(!TOKEN) askToken();
+$('tokin').addEventListener('keydown',e=>{ if(e.key==='Enter'){ TOKEN=e.target.value.trim();
+  if(TOKEN){ localStorage.setItem('kaley_live_token',TOKEN); tokenBad=false; $('tokbar').style.display='none'; } }});
+
+// ---- appareil ----
+const canScreen=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
+let device=location.pathname.includes('/pc')?'pc':(canScreen&&matchMedia('(pointer:fine)').matches?'pc':'telephone');
+let NODE=device;
+const want={ vsource:(device==='pc'?'screen':'camera'), video:true, pos:(device==='telephone'), conv:false };
+let camFacing='environment', muted=false, running=false;
+let vidStream=null, micStream=null, vidTimer=null, geoId=null, vidStarting=false;
+
+function renderDevice(){ NODE=device;
+  document.querySelectorAll('.db').forEach(b=>b.classList.toggle('on', b.dataset.dev===device));
+  const pc=device==='pc';
+  $('t-screen').classList.toggle('hidden', !pc);
+  $('t-selfie').classList.toggle('hidden', pc);
+  $('t-pos').classList.toggle('hidden', pc);
+  want.vsource=pc?'screen':'camera'; want.pos=!pc&&want.pos; refresh();
+}
+function refresh(){
+  $('t-camera').classList.toggle('on', want.video&&want.vsource==='camera');
+  $('t-screen').classList.toggle('on', want.video&&want.vsource==='screen');
+  $('t-pos').classList.toggle('on', want.pos);
+  $('t-conv').classList.toggle('on', want.conv);
+  $('t-mute').classList.toggle('on', muted);
+}
+async function post(path, body){
+  if(!TOKEN||tokenBad){ askToken(); return null; }
+  try{ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Kaley-Token':TOKEN},
+       body:JSON.stringify({node:NODE, ...body})});
+    if(r.status===403){ tokenBad=true; $('state').textContent='code refusé'; askToken(); return null; }
+    return r; }catch(e){ return null; }
+}
+const b64=b=>new Promise(res=>{const r=new FileReader();r.onloadend=()=>res(r.result.split(',')[1]);r.readAsDataURL(b);});
+
+// ---- vidéo (garde anti-course) ----
+async function startVideo(){ if(vidStarting||vidStream)return; vidStarting=true; const src=want.vsource;
+  let s=null;
+  try{ s = src==='screen'
+      ? await navigator.mediaDevices.getDisplayMedia({video:{frameRate:2}})
+      : await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing}}); }
+  catch(e){ $('msg').innerHTML='⚠️ '+(src==='screen'?'Écran':'Caméra')+': '+e.message; want.video=false; vidStarting=false; refresh(); return; }
+  // annulé pendant l'await (arrêt, changement de source) → on jette ce flux
+  if(!running || !want.video || want.vsource!==src){ s.getTracks().forEach(t=>t.stop()); vidStarting=false; return; }
+  vidStream=s; $('preview').srcObject=s; $('stage').classList.add('live');
+  s.getVideoTracks()[0].addEventListener('ended',()=>{ want.video=false; stopVideo(); refresh(); });
+  vidStarting=false;
+  const cv=document.createElement('canvas'), v=$('preview');
+  vidTimer=setInterval(async()=>{ if(!v.videoWidth)return;
+    cv.width=Math.min(src==='screen'?1280:640, v.videoWidth); cv.height=cv.width*v.videoHeight/v.videoWidth;
+    cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+    await post('/live/frame',{jpg_b64:cv.toDataURL('image/jpeg',0.55).split(',')[1]}); }, 2500);
+}
+function stopVideo(){ clearInterval(vidTimer); vidTimer=null; if(vidStream){vidStream.getTracks().forEach(t=>t.stop());vidStream=null;} $('preview').srcObject=null; $('stage').classList.remove('live'); }
+
+// ---- position / batterie ----
+function startGeo(){ if(!navigator.geolocation)return; geoId=navigator.geolocation.watchPosition(p=>{
+    post('/live/telemetry',{position:{latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy}}); },
+    ()=>{}, {enableHighAccuracy:true,maximumAge:5000}); }
+function stopGeo(){ if(geoId!=null){navigator.geolocation.clearWatch(geoId);geoId=null;} }
+async function startBat(){ if(!navigator.getBattery)return; const b=await navigator.getBattery();
+  const s=()=>post('/live/telemetry',{battery:{percentage:Math.round(b.level*100),charging:b.charging}});
+  b.addEventListener('levelchange',s); b.addEventListener('chargingchange',s); s(); }
+
+// ---- micro partagé ----
+async function ensureMic(){ if(micStream)return true;
+  try{ micStream=await navigator.mediaDevices.getUserMedia({audio:true}); return true; }
+  catch(e){ $('msg').innerHTML='⚠️ Micro: '+e.message; return false; } }
+function stopMicStream(){ if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;} }
+
+// ---- conversation vocale (VAD mains libres) ----
+let ctx=null, analyser=null, vadT=null, cRec=null, cChunks=[], cState='off';
+function cset(t){ $('cstate').textContent=t; }
+function addLine(who,txt){ const d=document.createElement('div'); d.className='line';
+  d.innerHTML='<b class="'+(who==='Toi'?'you':'k')+'">'+who+' :</b> '+txt.replace(/</g,'&lt;'); $('conv').appendChild(d); $('conv').scrollTop=1e9; }
+async function startConv(){ if(cState!=='off')return; cState='init';
+  if(!await ensureMic()){ cState='off'; return; }
+  if(!want.conv || !running){ cState='off'; return; }   // coupé pendant la demande d'accès
+  try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ cState='off'; return; }
+  const src=ctx.createMediaStreamSource(micStream); analyser=ctx.createAnalyser(); analyser.fftSize=1024; src.connect(analyser);
+  const buf=new Uint8Array(analyser.fftSize); const TH=0.02, HANG=900, TICK=90; let sil=0;
+  cState='listening'; cset('🎙️ parle, je t’écoute…');
+  const loop=()=>{ if(cState==='off')return;
+    analyser.getByteTimeDomainData(buf); let s=0; for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;s+=v*v;} const rms=Math.sqrt(s/buf.length);
+    if(cState==='listening'||cState==='recording'){
+      const loud = !muted && rms>TH;   // muté = traité comme silence → termine le tour
+      if(loud){ if(cState==='listening'){ cState='recording'; cChunks=[]; cRec=new MediaRecorder(micStream);
+          cRec.ondataavailable=e=>cChunks.push(e.data); cRec.onstop=sendUtt; cRec.start(); cset('🎙️ …'); } sil=0; }
+      else if(cState==='recording'){ sil++; if(sil*TICK>HANG){ cState='thinking'; if(cRec&&cRec.state!=='inactive')cRec.stop(); } }
+    }
+    vadT=setTimeout(loop,TICK); };
+  loop();
+}
+async function sendUtt(){ if(cState==='off')return; const b=new Blob(cChunks,{type:'audio/webm'});
+  if(b.size<1800){ if(cState!=='off'){cState='listening';cset('🎙️ parle…');} return; }
+  cset('💭 Kaley réfléchit…'); const r=await post('/live/converse',{audio_b64:await b64(b)});
+  if(cState==='off')return;                        // coupé pendant l'attente réseau
+  if(!r){ cState='listening'; cset('⚠️ hors ligne'); return; }
+  let j={}; try{ j=await r.json(); }catch(e){}
+  if(cState==='off')return;
+  if(j.you) addLine('Toi', j.you);
+  if(j.kaley){ addLine('Kaley', j.kaley); speak(j.kaley); } else { cState='listening'; cset('🎙️ parle…'); }
+}
+function speak(t){ cState='speaking'; cset('🔊 Kaley parle…');
+  let done=false; const resume=()=>{ if(done)return; done=true; if(cState!=='off'){ cState='listening'; cset('🎙️ parle…'); } };
+  try{ speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t); u.lang='fr-FR';
+    const fr=(speechSynthesis.getVoices()||[]).find(v=>v.lang&&v.lang.startsWith('fr')); if(fr)u.voice=fr;
+    u.onend=resume; u.onerror=resume; speechSynthesis.speak(u);
+    setTimeout(resume, Math.min(15000, 1600+t.length*90));   // watchdog : mobile n'émet pas toujours onend
+  }catch(e){ resume(); }
+}
+function stopConv(){ cState='off'; clearTimeout(vadT); if(cRec&&cRec.state!=='inactive'){try{cRec.stop();}catch(e){}}
+  try{speechSynthesis.cancel();}catch(e){} if(ctx){try{ctx.close();}catch(e){}ctx=null;} cset(''); }
+function maybeStopMic(){ if(!want.conv) stopMicStream(); }
+
+try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }catch(e){}
+
+// ---- interactions ----
+document.querySelectorAll('.db').forEach(b=>b.addEventListener('click',()=>{ if(running)return; device=b.dataset.dev; renderDevice(); }));
+$('t-camera').addEventListener('click',()=>toggleVid('camera'));
+$('t-screen').addEventListener('click',()=>toggleVid('screen'));
+function toggleVid(src){ if(want.video&&want.vsource===src){ want.video=false; if(running)stopVideo(); }
+  else{ want.vsource=src; want.video=true; if(running){stopVideo();startVideo();} } refresh(); }
+$('t-selfie').addEventListener('click',()=>{ camFacing=camFacing==='environment'?'user':'environment';
+  if(running&&want.video&&want.vsource==='camera'){ stopVideo(); startVideo(); } });
+$('t-pos').addEventListener('click',()=>{ want.pos=!want.pos; if(running)want.pos?startGeo():stopGeo(); refresh(); });
+$('t-mute').addEventListener('click',()=>{ muted=!muted; if(micStream)micStream.getAudioTracks().forEach(t=>t.enabled=!muted);
+  refresh(); if(cState!=='off'&&cState!=='thinking'&&cState!=='speaking') cset(muted?'🔇 micro coupé':'🎙️ parle…'); });
+$('t-conv').addEventListener('click',async()=>{ want.conv=!want.conv; refresh();
+  if(want.conv){ if(running) await startConv(); }
+  else { stopConv(); maybeStopMic(); } });
+
+$('go').addEventListener('click', async()=>{
+  if(running){ running=false; stopVideo();stopGeo();stopConv();stopMicStream();
+    $('go').textContent='▶︎ Démarrer'; $('state').textContent='Arrêté'; $('dot').classList.remove('on'); return; }
+  if(!TOKEN){ askToken(); return; }
+  running=true; $('go').textContent='■ Arrêter'; $('state').textContent='Live actif ('+device+')'; $('dot').classList.add('on');
+  try{ await navigator.wakeLock.request('screen'); }catch(e){}
+  if(want.video)startVideo(); if(want.pos)startGeo(); startBat();
+  if(want.conv)startConv();
+});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){$('dot').classList.remove('on');}
+  else if(running){$('dot').classList.add('on');} });
+renderDevice();
+</script>
+<!-- AGPL-3.0 §13 : une interface servie en réseau doit proposer sa source. -->
+<div style="text-align:center;padding:8px;font:11px ui-monospace,monospace;opacity:.55">
+  KaleyAI — <a href="https://github.com/stark-1/KaleyAI" style="color:inherit">code source</a>
+  · AGPL-3.0-or-later · créé par Tille
+</div>
+</body>
+</html>
